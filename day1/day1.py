@@ -33,6 +33,7 @@ def getidcounts():
             for id in id_count:
                 if num == id:
                     id_count[id] += 1
+    return id_count
 
 def multiplyids(common):
     product = 1
