@@ -9,7 +9,7 @@ def find3mostcommon(id_count):
             break
     return common
 
-def day1part1():
+def getidcounts():
     ids = []
     with open("./day1/input.txt") as file:
         for line in file:
@@ -24,11 +24,21 @@ def day1part1():
             for id in id_count:
                 if num == id:
                     id_count[id] += 1
-    common = find3mostcommon(id_count)
+
+def multiplyids(common):
     product = 1
     for id in common:
         product = product * int(id)
     return product
+
+def day1part1():
+    id_count = getidcounts()
+    common = find3mostcommon(id_count)
+    return multiplyids(common)
+
+def day1part2():
+    pass
+
 
 if __name__ == "__main__":
     print(day1part1())
